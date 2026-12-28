@@ -3,19 +3,36 @@ layout: default
 title: Home
 ---
 
-<!-- Posts Index
-================================================== -->
-<div class="blog-grid-container">
-    {% for post in paginator.posts %}
-        {% include postbox.html %}
-    {% endfor %}
-</div>
+{% assign author = site.authors.naznien %}
+{% if paginator.page == 1 or paginator == nil %}
+<section class="personal-intro" aria-label="About {{ site.name }}">
+    <div class="personal-avatar-frame">
+        <img class="personal-avatar" src="{{ '/assets/images/naznien-profile.jpeg' | relative_url }}" alt="{{ author.name }}" width="192" height="192">
+    </div>
+    <div class="personal-bio">
+        <p>I am a Data Scientist on the Applied AI team at <a href="https://www.gotocompany.com/">GoTo Group</a> (Gojek/GoPay), working primarily with large language models.</p>
+        <p>My work focuses on building AI solutions that hold up in production, with an emphasis on evaluation and reliability. I have also been involved in developing <a href="https://huggingface.co/GoToCompany">Sahabat-AI / GoTo-AI</a>, an initiative building large language models for Indonesia.</p>
+        <p>Previously, I studied Information Systems at the University of Indonesia, where I developed an interest in AI and data science. My undergraduate thesis evaluated the usability of SAPA 129, an Indonesian government app for reporting violence against women, under the supervision of <a href="https://scholar.google.com/citations?user=9AHf-3YAAAAJ&amp;hl=en">Prof. Harry Budi Santoso</a>.</p>
+        <p>I love teaching and had the chance to work as a teaching assistant every semester of university: grading assignments, designing lab exercises, and preparing tutorial sessions. I also held one-on-one sessions for first-year students who needed extra help. </p>
+        <p>Outside of academics, my first paid job was actually teaching archery to younger kids at a club in Jakarta during university. Along with coaching them, I also accompanied them to tournaments. I eventually had to stop because I found it hard to balance coaching gigs with uni stuffs, but I’m now open to giving private archery lessons if anyone’s interested! :D</p>
+    </div>
+    <nav class="personal-social" aria-label="Social links">
+        <a href="mailto:{{ author.email }}">email</a>
+        {% if site.cv_url %}
+        <a href="{{ site.cv_url | relative_url }}">cv</a>
+        {% else %}
+        <span class="social-placeholder" aria-disabled="true" title="CV coming soon">cv</span>
+        {% endif %}
+        <a href="{{ author.web }}">github</a>
+        <a href="{{ author.linkedin }}">linkedin</a>
+        <a href="{{ author.instagram }}">instagram</a>
+        <a href="https://x.com/naznienfevrnne">twitter</a>
+        <a href="https://www.tiktok.com/@naznienfevrianne">tiktok</a>
+    </nav>
+</section>
+{% endif %}
 
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
-</div>
-
+{% if paginator.page > 1 %}
+{% include writing-list.html posts=paginator.posts %}
+<nav class="bottompagination" aria-label="Writing pages">{% include pagination.html %}</nav>
+{% endif %}

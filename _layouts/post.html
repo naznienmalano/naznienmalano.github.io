@@ -1,87 +1,55 @@
 ---
 layout: default
-disqus: false
-archive: false
-post_class: post-template
 ---
+{% assign author = site.authors[page.author] %}
+<article class="reading-article">
+    <header class="reading-header">
+        <a class="reading-back" href="{{ '/writing/' | relative_url }}">← writing</a>
+        <h1>{{ page.title }}</h1>
+        <p class="reading-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+            {% if author %}<span> · {{ author.display_name }}</span>{% endif %}
+            {% if page.last_modified_at %}<span> · updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</span>{% endif %}
+        </p>
+    </header>
 
-<div class="entry-header">
-    <!-- Post Title -->
-    <h2 class="posttitle">{{ page.title }}</h1>
-    <!-- Author & Date  Box -->
-    {% assign author = site.authors[page.author] %}
-    {% if page.author %}
-    <div class="d-flex align-items-center mt-4 mb-5">
-        <div>
-            {% if author.avatar %}
-            <img class="author-thumb" src="{{site.baseurl}}/{{ author.avatar }}" alt="{{ author.display_name }}">
-            {% else %}
-            <img class="author-thumb" src="https://www.gravatar.com/avatar/{{ author.gravatar }}?s=250&d=mm&r=x" alt="{{ author.display_name }}">
-            {% endif %}
-        </div>            
-        <div>
-        Written by {{ author.display_name }} on 
-        <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{{ page.date | date_to_string }}</time></span>           
-        {% if page.last_modified_at %}
-        (Updated: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>)
-        {% endif %}
-        </div>            
-    </div>
+    {% if page.image %}
+    <figure class="reading-cover">
+        <img src="{% if page.image contains '://' %}{{ page.image }}{% else %}{{ page.image | relative_url }}{% endif %}" alt="{{ page.title | escape }}">
+    </figure>
     {% endif %}
-</div>
 
-<!-- Adsense under title if enabled from _config.yml (change your pub id and slot) -->
-{% if site.adsense == "enabled" %}
-    {% include adsense-under-header.html %}
-{% endif %}
+    <div class="reading-body">
+        {% if page.toc %}
+        <details class="reading-toc">
+            <summary>contents</summary>
+            {% include toc.html html=content %}
+        </details>
+        {% endif %}
+        {{ content }}
+    </div>
 
-<!-- Featured Image -->
-{% include featured-image.html %}
+    {% if page.rating %}
+    <p class="reading-rating">Rating: {{ page.rating }} / 5</p>
+    {% endif %}
 
-<!-- Content -->
-{% include article.html %}
+    <footer class="reading-end">
+        {% if site.authorbox == 'enabled' and author %}
+        <p>Written by <a href="{{ '/' | relative_url }}">{{ author.display_name }}</a>.</p>
+        {% endif %}
+        <nav class="reading-share" aria-label="Share this post">
+            <span>share</span>
+            <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">twitter</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">facebook</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">linkedin</a>
+        </nav>
+    </footer>
 
-<!-- Rating -->
-{% if page.rating %}
-<div class="rating mt-4 mb-4 d-flex align-items-center">
-    <strong class="mr-1">Rating:</strong> {% include star_rating.html %}
-</div>
-{% endif %}
-
-<!-- Author Box if enabled from _config.yml -->
-{% include author-box.html %}
-
-<!-- Comments if not disabled with comments: false -->
-{% include comments.html %}
-
-<!-- Share -->
-{% include share.html %}
-
-<!-- Related Post -->
-{% include related-posts.html %}
-
-<!-- Review with LD-JSON, adapt it for your needs if you like, but make sure you test the generated HTML source code first: 
-https://search.google.com/structured-data/testing-tool/u/0/
-================================================== -->
-{% if page.rating %}
-    <script type="application/ld+json">
-    {
-    "@context": "http://schema.org/",
-    "@type": "Review",
-    "itemReviewed": {
-    "@type": "Thing",
-    "name": "{{ page.title }}"
-    },
-    "author": {
-    "@type": "Person",
-    "name": "{{ author.display_name }}"
-    },
-    "datePublished": "{{ page.date | date:"%Y-%m-%d" }}",
-    "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": "{{ page.rating }}",
-    "bestRating": "5"
-    }
-    }
-    </script>
-{% endif %}
+    {% if page.previous or page.next %}
+    <nav class="reading-pagination" aria-label="More writing">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+    </nav>
+    {% endif %}
+    <p class="reading-return"><a href="{{ '/writing/' | relative_url }}">← all writing</a></p>
+</article>

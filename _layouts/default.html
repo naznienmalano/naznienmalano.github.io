@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="google-site-verification" content="ybFDzS5Ij9lNxA7PeOAQhKFvUy8yUJrqiZzkiQrxj8g" />
 
-<link rel="icon" href="{{ site.baseurl }}/assets/images/logo.png">
+<link rel="icon" type="image/svg+xml" href="{{ site.favicon | relative_url }}">
 
 <title>{{ page.title }} | {{site.name}}</title>
 
@@ -14,6 +14,7 @@
 <link href="{{ site.baseurl }}/assets/css/prism.css" rel="stylesheet">
 
 <link href="{{ site.baseurl }}/assets/css/theme.css" rel="stylesheet">
+<link href="{{ site.baseurl }}/assets/css/personal.css" rel="stylesheet">
 
 <script src="{{ site.baseurl }}/assets/js/jquery.min.js"></script>
 
@@ -33,33 +34,14 @@
 
 {% capture layout %}{% if page.layout %}layout-{{ page.layout }}{% endif %}{% endcapture %}
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 	<!-- defer loading of font and font awesome -->
 	<noscript id="deferred-styles">
-		<link href="https://fonts.googleapis.com/css?family=Sen:400,700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
 	</noscript>
 
 <!-- Begin Sidebar Navigation
 ================================================== -->
-
-<div class="sidebar">    
-</div>   
-<div class="nav-icon">
-    <div class="hamburger-bar"></div>
-</div>
-<div id="blackover-nav" class="blackover"></div>
-<nav id="menu">
-    <ul>
-        <h3>Navigation</h3>
-        <li><a href="{{ site.baseurl }}/">Home</a></li>
-        <li><a href="{{ site.baseurl }}/categories">Categories</a></li>
-        <li><a href="{{ site.baseurl }}/authors">About Me</a></li>   
-        <li><a href="{{ site.baseurl }}/contact">Contact</a></li>       
-    </ul>   
-</nav>
-
-{% include search-lunr.html %}
-
 
 <!-- End Sidebar Navigation
 ================================================== -->
@@ -71,37 +53,20 @@
     <!-- Site Logo/Name
     ================================================== -->
    
-    <a class="navbar-brand" href="{{ site.baseurl }}/">
-        <img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{ site.name }}">
-    </a>  
-   
-
-    <!-- Site Tag
-    ================================================== -->
-    {% if page.url == '/' %}
-        <p class="sitetag">
-            {{ site.description }}
-        </p>
-    {% endif %}
+    <header class="personal-header">
+        <a class="personal-name" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+        <nav class="personal-nav" aria-label="Main navigation">
+            <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>about</a>
+            <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' or page.layout == 'post' or paginator.page > 1 %}aria-current="page"{% endif %}>writing</a>
+            <a href="{{ '/other/' | relative_url }}" {% if page.url contains '/other' %}aria-current="page"{% endif %}>other</a>
+        </nav>
+    </header>
 
     <!-- Content
     ================================================== -->
-    <div class="main-content">
+    <main id="main-content" class="main-content">
         {{ content }}
-    </div>
-    {% if site.mailchimp-list %}
-    <!-- Newsletter
-    ================================================== -->
-    <div class="newsletter text-center">
-        <span class="h4"><img src="{{ site.baseurl }}/{{ site.logo }}" class="newsletter-logo" alt="{{site.title}}" style="margin:0px 0px"> &nbsp; Never miss my <b>post</b>, subscribe to my blog</span>
-        <form action="{{site.mailchimp-list}}" method="post" name="mc-embedded-subscribe-form" class="wj-contact-form validate" target="_blank" novalidate>
-            <div class="mc-field-group d-inline-flex">
-            <input type="email" placeholder="Your e-mail" name="EMAIL" class="required email" id="mce-EMAIL" autocomplete="on" required>
-            <input type="submit" value="Subscribe" name="subscribe" class="heart">
-            </div>
-        </form>
-    </div>
-    {% endif %}
+    </main>
 </div>
 
 <!-- Begin Footer
@@ -110,7 +75,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-6 col-sm-12 text-center text-lg-left">
-                Copyright © {{ site.time | date: "%Y" }} {{ site.name }} 
+                Copyright © {{ site.time | date: "%Y" }} {{ site.name }}
             </div>
             <div class="col-md-6 col-sm-12 text-center text-lg-right">    
                 <a class="nav-link" href="https://github.com/naznienmalano/naznienmalano.github.io" target="_blank">
@@ -136,9 +101,6 @@
 <script src="{{ site.baseurl }}/assets/js/lazyload.js"></script>
 {% endif %}
 
-{% if page.layout == 'post' %}
-<script id="dsq-count-scr" src="//{{site.disqus}}.disqus.com/count.js"></script>
-{% endif %}
 
 </body>
 </html>
