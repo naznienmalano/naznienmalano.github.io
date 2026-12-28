@@ -3,8 +3,10 @@ name: "Naznien Malano"
 title: "Naznien Malano"
 description: "A Writing Dump"
 logo: 'assets/images/logo.png'
-favicon: 'assets/images/logo.png'
+favicon: 'assets/images/favicon.svg'
 baseurl: ''
+url: 'https://naznienmalano.github.io'
+cv_url: '/assets/files/NaznienFevrianne-CV.pdf'
 google_analytics: 'G-25YXBMWGGY'
 disqus: 'naznienfevrianne-github-io'
 mailchimp-list: 'https://gmail.us21.list-manage.com/subscribe/post?u=834f2696005b6f34990222f75&amp;id=15672e41ec&amp;f_id=004fd1e1f0'
