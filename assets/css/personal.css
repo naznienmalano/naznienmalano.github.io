@@ -1,5 +1,5 @@
 /* Compact personal site layout, shared by all existing Jekyll pages. */
-:root { --site-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color-scheme: dark; --cream:#f3e5c8; --soft-aqua:#96c1c5; --warm-brown:#694a47; --dark-brown:#2b1e1c; --paper:var(--dark-brown); --ink:var(--cream); --muted:color-mix(in srgb,var(--cream) 65%,var(--dark-brown)); --line:var(--warm-brown); --surface:var(--warm-brown); --accent:var(--soft-aqua); }
+:root { --site-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color-scheme: dark; --cream:#f3e5c8; --soft-aqua:#96c1c5; --warm-brown:#694a47; --dark-brown:#211715; --paper:var(--dark-brown); --ink:var(--cream); --muted:color-mix(in srgb,var(--cream) 65%,var(--dark-brown)); --line:var(--warm-brown); --surface:var(--warm-brown); --accent:var(--soft-aqua); }
 html { scroll-behavior:smooth; }
 body { background:var(--paper); color:var(--ink); font:400 16px/1.65 var(--site-font); margin:0; }
 body, p, input, button, select, textarea, h1,h2,h3,h4,h5,h6 { font-family:var(--site-font); }
